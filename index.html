@@ -1,29 +1,39 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha Rotina</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f8fafc;--tx:#1e293b;--mu:#64748b}
-*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:80px}
-main{max-width:680px;margin:auto;padding:12px}
-.tr{--c:#2563eb;--b:#dbeafe}.sa{--c:#059669;--b:#d1fae5}.es{--c:#4f46e5;--b:#e0e7ff}.ca{--c:#d97706;--b:#fef3c7}.cr{--c:#e11d48;--b:#ffe4e6}.cp{--c:#c026d3;--b:#fae8ff}.lz{--c:#0891b2;--b:#cffafe}.ro{--c:#475569;--b:#e2e8f0}.so{--c:#7c3aed;--b:#ede9fe}
-.k{background:var(--b,#fff);border-left:6px solid var(--c,#cbd5e1);border-radius:14px;padding:10px 12px;margin:7px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.box{background:#fff;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0001}
-small,.mu{color:var(--mu)}h2{font-size:1.05rem;margin:2px 0 8px}
-button,select,input{font:inherit;border-radius:10px;border:1px solid #cbd5e1;padding:8px 10px;background:#fff;color:var(--tx);max-width:100%}
-button{cursor:pointer;min-height:40px}button.p{background:#4f46e5;color:#fff;border-color:#4f46e5}
+:root{--bg:#f1f5f9;--tx:#1e293b;--mu:#64748b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:78px}
+header{background:linear-gradient(90deg,#1E3A8A,#283593);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}header b{font-size:1.02rem;letter-spacing:.03em}header small{color:#c7d2fe}
+main{max-width:720px;margin:auto;padding:8px 10px}
+.tr{--c:#2563eb;--b:#E0F2FE}.sa{--c:#059669;--b:#DCFCE7}.es{--c:#4f46e5;--b:#E0E7FF}.ca{--c:#d97706;--b:#FEF3C7}.cr{--c:#e11d48;--b:#FEE2E2}.cp{--c:#c026d3;--b:#FCE7F3}.lz{--c:#9333ea;--b:#F3E8FF}.ro{--c:#475569;--b:#F1F5F9}.so{--c:#64748b;--b:#E2E8F0}
+.box{background:#fff;border:1px solid #cbd5e1;border-radius:10px;margin:10px 0;padding:0 0 10px;overflow:hidden}
+.box>*{margin-left:10px;margin-right:10px}.box>*:first-child:not(h2):not(summary){margin-top:10px}
+.box>h2:first-child,.box>summary:first-child{background:#1E293B;color:#fff;margin:0 0 8px;padding:9px 12px;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.box.c{border-left:6px solid var(--c)}h2{font-size:1rem;margin:2px 0 8px}small,.mu{color:var(--mu)}
+.k{background:var(--b,#fff);border-left:5px solid var(--c,#cbd5e1);border-radius:8px;padding:8px 10px;margin-top:6px;margin-bottom:6px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button,select,input{font:inherit;border-radius:8px;border:1px solid #cbd5e1;padding:8px 10px;background:#fff;color:var(--tx);max-width:100%}
+button{cursor:pointer;min-height:40px}button.p{background:#1E3A8A;color:#fff;border-color:#1E3A8A}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #818cf8}
 .chip{background:var(--b);border:2px solid var(--c);margin:3px 3px 3px 0}.chip.on{background:var(--c);color:#fff}
-.now{outline:3px solid var(--c)}.fade{opacity:.5}
-.bar{height:12px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#4f46e5}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #e2e8f0}
-nav button{flex:1;border:0;border-radius:0;background:none;min-height:62px;line-height:1.2;padding:4px}nav .on{color:#4f46e5;font-weight:700}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}#st{font-size:.8rem;padding:4px 10px;border-radius:99px;background:#e2e8f0;border:0;min-height:0}
-#bd{display:flex;gap:6px;margin-top:8px}#bd input{flex:1}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.now{outline:3px solid #1E3A8A;outline-offset:-2px}.fade{opacity:.55}
+.bar{height:12px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:6px;margin-bottom:6px}.bar i{display:block;height:100%;background:#1E3A8A}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1E293B}
+nav button{flex:1;border:0;border-radius:0;background:none;color:#cbd5e1;min-height:62px;line-height:1.2;padding:4px}nav small{color:inherit}nav .on{color:#fff;background:#1E3A8A;font-weight:700}
+#st{font-size:.78rem;padding:4px 10px;border-radius:99px;background:#ffffff26;color:#fff;border:0;min-height:0}
+#bd{display:flex;gap:6px;margin:8px 0}#bd input{flex:1}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:6px;margin:8px 0}.kp>div{background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;text-align:center}
+.kp i{display:block;background:#334155;color:#fff;font-style:normal;font-size:.64rem;font-weight:700;padding:5px 4px;text-transform:uppercase;letter-spacing:.03em}.kp b{display:block;font-size:1.3rem;color:#1E3A8A;padding:6px 4px 0}.kp small{display:block;padding:0 4px 6px}
+.tb .r{display:grid;grid-template-columns:22px 42px 42px 32px 1fr 38px;align-items:center;gap:4px;padding:6px;background:var(--b);border-bottom:2px solid #fff;font-size:.82rem}
+.tb .hd{background:#334155;color:#fff;font-weight:700;font-size:.68rem}.tb .at{cursor:pointer;line-height:1.25}.tb input[type=checkbox]{width:24px;height:24px}
+.lg{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.lg span{font-size:.7rem;padding:2px 8px;border-radius:99px;background:var(--b);border:1px solid var(--c)}
+.ag{overflow:auto;max-height:70vh;margin:0 4px}.ag table{table-layout:fixed;min-width:680px;border-collapse:collapse;width:100%}
+.ag th{background:#334155;color:#fff;font-size:.68rem;padding:4px;position:sticky;top:0;z-index:2}.ag th.hj{background:#1E3A8A}.ag tr>th:first-child{position:sticky;left:0;width:46px;z-index:3}.ag tbody th{background:#f1f5f9;color:#475569;top:auto}
+.ag td{height:24px;font-size:.62rem;padding:2px 3px;border:1px solid #fff;background:var(--b,#f8fafc);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sh{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:9}.sh:empty{display:none}
-.sh .in{background:#fff;width:100%;max-width:680px;margin:auto;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px}
+.sh .in{background:#fff;width:100%;max-width:720px;margin:auto;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px}
 table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:6px 4px;border-bottom:1px solid #e2e8f0;text-align:center}
-.wk{display:flex;gap:6px;overflow-x:auto}.wk>div{min-width:132px;flex:1}.wk .k{padding:4px 6px;margin:3px 0;font-size:.78rem;display:block}
 </style></head><body>
-<main><header><b>Minha Rotina</b><button id="st" onclick="sync()"></button></header>
+<header><div><b>ROTINA DIÁRIA — PLANNER</b><br><small>Tudo o que importa no dia, em uma única tela</small></div><button id="st" onclick="sync()"></button></header><main>
 <div id="bd"><input id="bdi" placeholder="💭 Anote qualquer ideia e aperte Enter" onkeydown="if(event.key=='Enter')dump()"><button class="p" onclick="dump()">+</button></div>
 <div id="v"></div></main><nav id="nv"></nav><div id="sh" class="sh"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -65,28 +75,32 @@ const F=['Um passo de cada vez já é progresso.','Você não precisa fazer tudo
 const frase=x=>{const a=(x.sl&&x.sl<6)||(x.e&&x.e<=2)?G:F;return a[new Date().getDate()%a.length]};
 
 function hoje(){const ds=cur,it=ds==T(),x=dv(ds),L=blk(ds),n=new Date(),nm=n.getHours()*60+n.getMinutes(),dn=L.filter(b=>x.d[b.s]).length;
-let o=`<div class="row"><button onclick="mv(-1)">◀</button><input type="date" value="${ds}" onchange="cur=this.value||T();render()"><button onclick="mv(1)">▶</button>${it?'':'<button onclick="cur=T();render()">Hoje</button>'}<b>${DN[wd(ds)]}</b></div>
-<div class="box"><div class="bar"><i style="width:${L.length?dn/L.length*100:0}%"></i></div><b>${dn}/${L.length} blocos</b> · 📚 ${hm(stu(ds))} de 03:00 · 🏋️ ${gy(ds)?'treino feito ✓':'sem treino ainda'} <button onclick="gymT()">${x.g?'desfazer':'marcar treino'}</button><br><small>${frase(x)}</small></div>
-<div class="box"><h2>Seu dia</h2>${L.map(b=>{const a=ACT(b.a),f=x.d[b.s],w=it&&nm>=mn(b.s)&&nm<mn(b.e);return`<div class="k ${a.c} ${w?'now':''} ${f?'fade':''}"><label style="display:flex;gap:10px;align-items:center;flex:1"><input type="checkbox" style="width:26px;height:26px" ${f?'checked':''} onchange="tg('${ds}','${b.s}')"><span><b>${b.s}–${b.e}</b> ${a.e} ${esc(a.n)}${b.m?` <small>(${esc(b.m)})</small>`:''}${w?' <b>← agora</b>':''}</span></label><button onclick="openE('${ds}','${b.s}')">✎</button></div>`}).join('')||'<p class="mu">Dia livre. Toque em + para escolher atividades.</p>'}
-<div class="row"><button class="p" onclick="addB()">+ Adicionar atividade</button><button onclick="pushB(30)">Empurrar o resto +30 min</button><button onclick="pushB(60)">+1h</button></div></div>`;
+const pl=c=>L.filter(b=>ACT(b.a).c==c).reduce((a,b)=>a+dur(b),0),op=S.tasks.filter(t=>!t.dn),late=op.filter(t=>t.d<ds).length;
+let o=`<div class="row" style="margin:6px 0"><button onclick="mv(-1)">◀</button><input type="date" value="${ds}" onchange="cur=this.value||T();render()"><button onclick="mv(1)">▶</button>${it?'':'<button onclick="cur=T();render()">Hoje</button>'}<b>${DN[wd(ds)]}</b></div>
+<div class="kp"><div><i>Progresso hoje</i><b>${L.length?Math.round(dn/L.length*100):0}%</b><small>${dn}/${L.length} blocos</small></div><div><i>Estudo hoje</i><b>${hm(stu(ds))}</b><small>meta 03:00</small></div><div><i>Treino e saúde</i><b>${gy(ds)?'✔ Feito':'⏳ Planejado'}</b><small>${hm(pl('sa'))} planejados <button onclick="gymT()" style="min-height:0;padding:1px 6px">${x.g?'desfazer':'marcar'}</button></small></div><div><i>Tarefas em aberto</i><b>${op.length}</b><small>${late} ficaram para trás</small></div><div><i>Sono</i><b>${x.sl?x.sl+' h':'–'}</b><small>meta 23:00 → 08:00</small></div></div>
+<p class="mu" style="margin:4px 2px">${frase(x)}</p>
+<div class="box"><h2>1. Rotina do dia selecionado</h2><div class="tb"><div class="r hd"><span>#</span><span>Início</span><span>Fim</span><span>Min</span><span>Atividade programada</span><span>Feito?</span></div>${L.map((b,i)=>{const a=ACT(b.a),f=x.d[b.s],w=it&&nm>=mn(b.s)&&nm<mn(b.e);return`<div class="r ${a.c} ${w?'now':''}"><span>${i+1}</span><span>${b.s}</span><span>${b.e}</span><span>${dur(b)}</span><span class="at ${f?'fade':''}" onclick="openE('${ds}','${b.s}')">${a.e} ${esc(a.n)}${b.m?' <small>('+esc(b.m)+')</small>':''}<br><small>${f?'✔ Feito':w?'▶ AGORA':'✎ toque para editar'}</small></span><span><input type="checkbox" ${f?'checked':''} onchange="tg('${ds}','${b.s}')"></span></div>`}).join('')||'<p class="mu">Dia livre. Toque em + para escolher atividades.</p>'}</div>
+<div class="row" style="margin-top:8px"><button class="p" onclick="addB()">+ Adicionar atividade</button><button onclick="pushB(30)">Empurrar o resto +30 min</button><button onclick="pushB(60)">+1h</button></div>
+<div class="lg">${CATS.map(([c,n])=>`<span class="${c}">${n}</span>`).join('')}</div></div>`;
 const tk=S.tasks.filter(t=>!t.dn&&t.d<=ds),pr=tk.filter(t=>t.p).slice(0,3),ot=tk.filter(t=>!pr.includes(t)),rd=it?S.rec.filter(r=>(!r.sz||r.sz<=ds)&&gap(ds,r.last)>=r.e):[];
 const nudge=(po,id)=>po>=3?`<div class="box" style="background:#fef3c7">🌱 Já foi adiada ${po}x, e tudo bem. Que tal um micro-passo de 5 minutos?<br><button onclick="micro('${id}')">Criar micro-passo</button></div>`:'';
 const tr=t=>`<div class="k ${t.c}"><span>${esc(t.t)}</span><span class="row"><button onclick="tdone('${t.id}')">✓</button><button onclick="tp('${t.id}')">${t.p?'★':'☆'}</button><button onclick="tpost('${t.id}')">Adiar para amanhã</button></span></div>${nudge(t.po,t.id)}`;
 const rr=r=>`<div class="k ${r.c}"><span>${esc(r.n)}<br><small>há ${gap(ds,r.last)} dias</small></span><span class="row"><button onclick="rdone('${r.id}')">✓ Feito</button><button onclick="rpost('${r.id}')">Adiar para amanhã</button></span></div>${nudge(r.po,r.id)}`;
 const all=[...ot.map(tr),...rd.map(rr)];
-o+=`<div class="box"><h2>⭐ Prioridades (até 3)</h2>${pr.map(tr).join('')||'<small>Marque ☆ em até 3 tarefas.</small>'}</div>`;
+o+=`<div class="box"><h2>2. Tarefas e pendências prioritárias (até 3)</h2>${pr.map(tr).join('')||'<small>Marque ☆ em até 3 tarefas.</small>'}</div>`;
 if(all.length)o+=`<div class="box"><h2>Também pode hoje</h2>${all.slice(0,3).join('')}${all.length>3?`<details><summary>Mais ${all.length-3}</summary>${all.slice(3).join('')}</details>`:''}</div>`;
-o+=`<div class="box"><h2>Hábitos</h2>${S.habs.map(h=>`<button class="chip ro ${x.h[h.id]?'on':''}" onclick="hab('${h.id}')">${esc(h.n)}</button>`).join('')}
+o+=`<div class="box"><h2>3. Hábitos diários e disciplina</h2>${S.habs.map(h=>`<button class="chip ro ${x.h[h.id]?'on':''}" onclick="hab('${h.id}')">${esc(h.n)}</button>`).join('')}
 <div class="k lz">💧 Água: ${x.w||0}/12 copos (3 L)<span><button onclick="water(1)">+1</button> <button onclick="water(-1)">−</button></span></div></div>
-<div class="box"><h2>Como estou</h2><div class="row">Energia ${[1,2,3,4,5].map(i=>`<button class="${x.e==i?'p':''}" onclick="setx('e',${i})">${['😴','😕','😐','🙂','⚡'][i-1]}</button>`).join('')}</div>
+<div class="box"><h2>4. Como estou hoje</h2><div class="row">Energia ${[1,2,3,4,5].map(i=>`<button class="${x.e==i?'p':''}" onclick="setx('e',${i})">${['😴','😕','😐','🙂','⚡'][i-1]}</button>`).join('')}</div>
 <div class="row" style="margin-top:6px">Humor ${[1,2,3,4,5].map(i=>`<button class="${x.m==i?'p':''}" onclick="setx('m',${i})">${i}</button>`).join('')} · Sono <input type="number" step=".5" min="0" max="14" value="${x.sl||''}" onchange="setx('sl',+this.value)" style="width:70px"> h</div></div>
 <details class="box"><summary>📥 Caixa de despejo (${S.dump.length})</summary><select id="cat">${opts()}</select>${S.dump.map(d=>`<div class="k"><span>${esc(d.t)}</span><span class="row"><button onclick="dto('${d.id}',0)">Hoje</button><button onclick="dto('${d.id}',1)">Amanhã</button><button onclick="ddel('${d.id}')">✕</button></span></div>`).join('')||'<p class="mu">Vazia. Tudo anotado.</p>'}</details>`;
 return o}
 
-function semana(){const W=wkOf(cur),g=W.filter(gy).length,sm=W.reduce((a,d)=>a+stu(d),0);
-return`<div class="row"><button onclick="mv(-7)">◀</button><b>${fmt(W[0])} – ${fmt(W[6])}</b><button onclick="mv(7)">▶</button></div>
-<div class="box">🏋️ Treinos: <b>${g}/6</b> · 📚 Estudo: <b>${(sm/60).toFixed(1)}h</b> de 21h<div class="bar"><i style="width:${Math.min(100,sm/12.6)}%"></i></div><small>Toque em qualquer atividade para trocar, mover ou apagar.</small></div>
-<div class="wk">${W.map(d=>{const L=blk(d),x=dv(d);return`<div><button style="width:100%" class="${d==T()?'p':''}" onclick="cur='${d}';go('h')"><b>${DN[wd(d)].slice(0,3)}</b> ${fmt(d)}<br><small>${L.filter(b=>x.d[b.s]).length}/${L.length}</small></button>${L.map(b=>{const a=ACT(b.a);return`<div class="k ${a.c} ${x.d[b.s]?'fade':''}" onclick="openE('${d}','${b.s}')">${b.s} ${a.e} ${esc(a.n)}</div>`}).join('')}<button style="width:100%" onclick="cur='${d}';addB()">+</button></div>`}).join('')}</div>`}
+function semana(){const W=wkOf(cur),g=W.filter(gy).length,sm=W.reduce((a,d)=>a+stu(d),0),pm=W.reduce((a,d)=>a+blk(d).filter(b=>ACT(b.a).c=='es').reduce((s,b)=>s+dur(b),0),0),rl=W.reduce((a,d)=>a+blk(d).filter(b=>/Reels/.test(ACT(b.a).n)).length,0),sl=[];for(let t=360;t<1440;t+=30)sl.push(t);
+return`<div class="row" style="margin:6px 0"><button onclick="mv(-7)">◀</button><b>Semana ${fmt(W[0])} a ${fmt(W[6])}</b><button onclick="mv(7)">▶</button></div>
+<div class="kp"><div><i>Estudo na semana</i><b>${(sm/60).toFixed(1)}h</b><small>planejado ${(pm/60).toFixed(1)}h · meta 21h</small></div><div><i>Treinos</i><b>${g}/6</b><small>feitos</small></div><div><i>Sessões de Reels</i><b>${rl}</b><small>planejadas</small></div></div>
+<div class="box"><h2>Agenda semanal visual · 30 em 30 min</h2><div class="ag"><table><tr><th></th>${W.map(d=>`<th class="${d==T()?'hj':''}" onclick="cur='${d}';go('h')">${DN[wd(d)].slice(0,3)}<br>${fmt(d)}</th>`).join('')}</tr>
+${sl.map(t=>`<tr><th>${hm(t)}</th>${W.map(d=>{const x=dv(d),b=blk(d).find(k=>mn(k.s)<t+30&&mn(k.e)>t);if(!b)return`<td onclick="openE('${d}','',{s:'${hm(t)}',e:'${hm(t+30)}'})"></td>`;const a=ACT(b.a);return`<td class="${a.c} ${x.d[b.s]?'fade':''}" onclick="openE('${d}','${b.s}')">${mn(b.s)>=t?a.e+' '+esc(a.n):''}</td>`}).join('')}</tr>`).join('')}</table></div><small>Toque em um espaço vazio para encaixar uma atividade, ou em uma cor para editar.</small></div>`}
 
 function tarefas(){const td=T(),o=S.tasks.filter(t=>!t.dn).sort((a,b)=>a.d.localeCompare(b.d)),al=t=>t.d<td?'⏳ ficou para trás':t.d==td?'🔥 vence hoje':'em '+gap(t.d,td)+' dias';
 return`<div class="box"><h2>➕ Nova tarefa</h2><div class="row"><input id="tn" placeholder="O que precisa ser feito?"><select id="tc">${opts()}</select><input type="date" id="tdt" value="${td}"><button class="p" onclick="addT()">Adicionar</button></div></div>
@@ -167,6 +181,6 @@ body:`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(m)}\r\n--
 fid=(await r.json()).id;setSt('Sincronizado com Drive ✓')}catch(e){setSt(e==401?'Toque para reconectar':'Salvo localmente (sync pendente)')}}
 addEventListener('online',()=>{setSt(stt);pull()});addEventListener('offline',()=>setSt(stt));
 if(localStorage.getItem('rotina-drive'))stt='Drive: toque para reconectar';
-if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js');
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload()});navigator.serviceWorker.register('service-worker.js')}
 render();
 </script></body></html>
