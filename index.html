@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha Rotina</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f8fafc;--tx:#1e293b;--mu:#64748b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:80px}
+main{max-width:640px;margin:auto;padding:12px}
+.tr{--c:#2563eb;--b:#dbeafe}.sa{--c:#059669;--b:#d1fae5}.es{--c:#4f46e5;--b:#e0e7ff}.ca{--c:#d97706;--b:#fef3c7}.cr{--c:#e11d48;--b:#ffe4e6}.cp{--c:#c026d3;--b:#fae8ff}
+.k{background:var(--b,#fff);border-left:6px solid var(--c,#cbd5e1);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.box{background:#fff;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0001}
+.box.c{background:var(--b);border-left:6px solid var(--c)}
+small,.mu{color:var(--mu)}h2{font-size:1.05rem;margin:2px 0 8px}
+button,select,input{font:inherit;border-radius:10px;border:1px solid #cbd5e1;padding:8px 10px;background:#fff;color:var(--tx);max-width:100%}
+button{cursor:pointer;min-height:40px}button.p{background:#4f46e5;color:#fff;border-color:#4f46e5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #818cf8}
+.chip{background:var(--b);border:2px solid var(--c);margin:3px 3px 3px 0}.chip.on{background:var(--c);color:#fff}
+.now{outline:3px solid var(--c)}.fade{opacity:.55}
+.bar{height:12px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#4f46e5}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #e2e8f0}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:62px;line-height:1.2}nav .on{color:#4f46e5;font-weight:700}
+.dots span{display:inline-block;width:30px;height:30px;border-radius:50%;background:#e2e8f0;margin:2px}.dots .y{background:#10b981}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}#st{font-size:.8rem;padding:4px 10px;border-radius:99px;background:#e2e8f0;border:0;min-height:0}
+#bd{display:flex;gap:6px;margin-top:8px}#bd input{flex:1}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+</style></head><body>
+<main><header><b>Minha Rotina</b><button id="st" onclick="sync()"></button></header>
+<div id="bd"><input id="bdi" placeholder="💭 Anote qualquer ideia e aperte Enter" onkeydown="if(event.key=='Enter')dump()"><button class="p" onclick="dump()">+</button></div>
+<div id="v"></div></main><nav id="nv"></nav>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const K='rotina-tdah-v1',FN='rotina-tdah-sync.json',CID='COLE_SEU_CLIENT_ID_AQUI.apps.googleusercontent.com';
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),iso=d=>d.toLocaleDateString('sv'),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dd=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},T=()=>iso(new Date());
+const mn=t=>+t.slice(0,2)*60+ +t.slice(3),hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const CATS=[['tr','Trabalho'],['sa','Saúde/Pet'],['es','Estudos'],['ca','Casa'],['cr','Crítico'],['cp','Conteúdo/Lazer']];
+const opts=()=>CATS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+function init(){const R=[['Preparar marmitas da semana',7,'ca'],['Preparar frango, porcionar e congelar',7,'ca'],['Lavar tênis',15,'ca'],['Trocar roupa de cama',10,'ca'],['Limpar o quarto',7,'ca'],['Limpar mesa de estudo/trabalho',7,'ca'],['Mercado: frescos',7,'ca'],['Mercado: compras grandes',15,'ca'],['Revisar finanças e pagar contas',15,'cr']];
+return{last:0,days:{},tasks:[],dump:[],appts:[],exam:'',subj:['Economia','Direito Administrativo','Direito Constitucional','Português','Outras'],
+rec:R.map(([n,e,c],i)=>({id:uid(),n,e,c,last:dd(-e+(i%6)+1),po:0}))}}
+let S=JSON.parse(localStorage.getItem(K)||'null')||init(),tab='h',tok,tc,fid,tm,stt;
+const day=d=>S.days[d]||(S.days[d]={h:{},w:0,st:[]}),mins=d=>(S.days[d]?.st||[]).reduce((a,b)=>a+b.m,0);
+const wkDays=()=>{const w=(new Date().getDay()+6)%7;return[...Array(7)].map((_,i)=>dd(i-w))};
+const go=k=>{tab=k;render()};
+function setSt(m){stt=m;const e=$('#st');if(e)e.textContent=navigator.onLine?m:'Offline · salvo localmente'}
+function save(){S.last=Date.now();localStorage.setItem(K,JSON.stringify(S));setSt('Salvo localmente');clearTimeout(tm);if(tok)tm=setTimeout(push,2500);render()}
+const F=['Um passo de cada vez já é progresso.','Você não precisa fazer tudo hoje.','Constância vale mais que perfeição.','Descansar também faz parte do plano.'],
+G=['Hoje o objetivo é o essencial. Está ótimo assim.','Sono ruim acontece. Faça o mínimo e se cuide.'];
+const frase=x=>{const a=(x.sl&&x.sl<6)||x.e<=2&&x.e?G:F;return a[new Date().getDate()%a.length]};
+
+function blocks(ds){const w=new Date(ds+'T12:00').getDay(),x=day(ds),mon=w==1,wk=w>0&&w<6,m=x.train=='manha',
+ts=m?'07:30':mon?'17:30':'15:00',ss=!wk?'10:00':mon?'19:00':m?'15:00':'17:30',
+B=[mon&&['07:00','12:30','Grupo de tabagismo','sa'],wk&&(mon?['12:30','17:30','Trabalho home office · pausas de 15 min para micro-tarefas de casa','tr']:['09:00','15:00','Trabalho home office · pausas de 15 min para micro-tarefas de casa','tr']),
+['12:30','13:30','Almoço','ca'],[ts,hm(mn(ts)+90),'Academia (treino + deslocamento)','sa'],[ss,hm(mn(ss)+180),'Estudos para concurso (meta 3h)','es'],
+(w==2||w==4)&&['20:30','21:30',w==2?'Reels: roteiro e gravação':'Reels: edição e postagem','cp'],w==0&&['19:00','19:30','Revisão semanal','es'],['23:00','23:30','Hora de dormir','es']].filter(Boolean);
+const A=S.appts.filter(a=>a.d==ds).map(a=>[a.s,a.e,'Consulta: '+a.n,'cr',a.id]);
+B.forEach(b=>b.over=A.some(a=>mn(a[0])<mn(b[1])&&mn(a[1])>mn(b[0])));
+return[...B,...A].sort((a,b)=>mn(a[0])-mn(b[0]))}
+
+function hoje(){const ds=T(),x=day(ds),n=new Date(),nm=n.getHours()*60+n.getMinutes();let o='';
+if(!x.wake)o+=`<div class="box"><h2>Bom dia ☀️</h2><p>Comece o dia quando acordar. Sem pressa.</p><div class="row"><input type="time" id="wk" value="${hm(nm)}"><button class="p" onclick="start('manha')">Treino de manhã</button><button class="p" onclick="start('tarde')">Treino à tarde</button></div></div>`;
+else o+=`<div class="k cr"><span>💊 <b>Tomar a medicação</b><br><small>Você acordou às ${x.wake}</small></span><button onclick="hab('med')">${x.h.med?'✓ Tomei':'Marcar'}</button></div>
+<p class="mu">${frase(x)} <small>Treino: ${x.train=='manha'?'manhã':'tarde'} <button onclick="flip()">trocar</button></small></p>`;
+const tk=S.tasks.filter(t=>!t.dn&&t.d<=ds),pr=tk.filter(t=>t.p).slice(0,3),ot=tk.filter(t=>!pr.includes(t)),
+rd=S.rec.filter(r=>(!r.sz||r.sz<=ds)&&Math.round((new Date(ds)-new Date(r.last))/864e5)>=r.e);
+const nudge=(po,id)=>po>=3?`<div class="box" style="background:#fef3c7">🌱 Já foi adiada ${po}x, e tudo bem. Que tal um micro-passo de 5 minutos?<br><button onclick="micro('${id}')">Criar micro-passo</button></div>`:'';
+const tr=t=>`<div class="k ${t.c}"><span>${esc(t.t)}</span><span class="row"><button onclick="tdone('${t.id}')">✓</button><button onclick="tp('${t.id}')">${t.p?'★':'☆'}</button><button onclick="tpost('${t.id}')">Adiar para amanhã</button></span></div>${nudge(t.po,t.id)}`;
+const rr=r=>`<div class="k ${r.c}"><span>${esc(r.n)}<br><small>há ${Math.round((new Date(ds)-new Date(r.last))/864e5)} dias</small></span><span class="row"><button onclick="rdone('${r.id}')">✓ Feito</button><button onclick="rpost('${r.id}')">Adiar para amanhã</button></span></div>${nudge(r.po,r.id)}`;
+const all=[...ot.map(tr),...rd.map(rr)];
+o+=`<div class="box"><h2>⭐ Prioridades (até 3)</h2>${pr.map(tr).join('')||'<small>Marque ☆ em até 3 tarefas para destacá-las.</small>'}</div>`;
+if(all.length)o+=`<div class="box"><h2>Também pode hoje</h2>${all.slice(0,3).join('')}${all.length>3?`<details><summary>Mais ${all.length-3}</summary>${all.slice(3).join('')}</details>`:''}</div>`;
+o+=`<div class="box"><h2>Seu dia</h2>${blocks(ds).map(b=>`<div class="k ${b[3]} ${nm>=mn(b[0])&&nm<mn(b[1])?'now':''} ${b.over?'fade':''}"><span><b>${b[0]}–${b[1]}</b> ${esc(b[2])}${b.over?'<br><small>Sobreposto por consulta. Encaixe depois, sem culpa.</small>':''}</span>${b[4]?`<button onclick="delAp('${b[4]}')">✕</button>`:''}</div>`).join('')}</div>`;
+const H=[['sol','☀️ Sol da manhã','sa'],['pet1','🐕 Pet de manhã (15 min)','sa'],['pet2','🐕 Pet à tarde (30 min)','sa'],['ban1','🚿 Banho pós-treino','sa'],['ban2','🚿 Banho antes de dormir','sa'],['dor','🌙 Dormir cedo','es']];
+o+=`<div class="box"><h2>Hábitos</h2>${H.map(([k,l,c])=>`<button class="chip ${c} ${x.h[k]?'on':''}" onclick="hab('${k}')">${l}</button>`).join('')}
+<div class="k cp" style="--c:#0891b2;--b:#cffafe">💧 Água: ${x.w||0}/8 copos<span><button onclick="water(1)">+1</button> <button onclick="water(-1)">−</button></span></div></div>
+<div class="box"><h2>Como estou</h2><div class="row">Energia ${[1,2,3,4,5].map(i=>`<button class="${x.e==i?'p':''}" onclick="setx('e',${i})">${['😴','😕','😐','🙂','⚡'][i-1]}</button>`).join('')}</div>
+<div class="row" style="margin-top:6px">Humor ${[1,2,3,4,5].map(i=>`<button class="${x.m==i?'p':''}" onclick="setx('m',${i})">${i}</button>`).join('')} · Sono <input type="number" step=".5" min="0" max="14" value="${x.sl||''}" onchange="setx('sl',+this.value)" style="width:70px"> h</div></div>`;
+if(new Date().getDay()==0){const wd=wkDays(),g=wd.filter(d=>S.days[d]?.g).length;o+=`<div class="box c es"><h2>📋 Revisão semanal</h2>Academia: ${g}/6 · Estudo: ${(wd.reduce((a,d)=>a+mins(d),0)/60).toFixed(1)}h de 21h.<br>Olhe o que funcionou e escolha só 3 prioridades para a semana.</div>`}
+o+=`<details class="box"><summary>📥 Caixa de despejo (${S.dump.length})</summary><select id="cat">${opts()}</select>${S.dump.map(d=>`<div class="k"><span>${esc(d.t)}</span><span class="row"><button onclick="dto('${d.id}',0)">Hoje</button><button onclick="dto('${d.id}',1)">Amanhã</button><button onclick="ddel('${d.id}')">✕</button></span></div>`).join('')||'<p class="mu">Vazia. Tudo anotado.</p>'}</details>`;
+return o}
+
+function metas(){const ds=T(),x=day(ds),wd=wkDays(),g=wd.filter(d=>S.days[d]?.g).length,tm=wd.reduce((a,d)=>a+mins(d),0),td=mins(ds);
+const ps={};wd.forEach(d=>(S.days[d]?.st||[]).forEach(e=>ps[e.s]=(ps[e.s]||0)+e.m));
+const dl=S.exam?Math.ceil((new Date(S.exam)-new Date(ds))/864e5):null;
+return`<div class="box c sa"><h2>🏋️ Academia: ${g}/6 nesta semana</h2><div class="dots">${Array.from({length:Math.max(6,g)},(_,i)=>`<span class="${i<g?'y':''}"></span>`).join('')}</div>
+<p class="mu">${g>=6?'Meta batida 🎉':`Faltam ${6-g}. Qualquer dia vale.`}</p><button class="p" onclick="gym()">${x.g?'✓ Treinei hoje (desfazer)':'Registrar treino de hoje'}</button></div>
+<div class="box c es"><h2>📚 Estudos: ${hm(td)} hoje</h2><div class="bar"><i style="width:${Math.min(100,td/1.8)}%"></i></div>
+<p>${td>180?`Meta batida, +${hm(td-180)} extra 💪`:`Faltam ${hm(180-td)} para as 3h`} · Semana: <b>${(tm/60).toFixed(1)}h</b> de 21h</p>
+<div class="row"><select id="ss">${S.subj.map(s=>`<option>${esc(s)}</option>`).join('')}</select><input id="sm" type="number" value="50" min="5" step="5" style="width:80px"> min <button class="p" onclick="logS()">Registrar</button></div>
+${(x.st||[]).map((e,i)=>`<div class="k es"><span>${esc(e.s)} · ${e.m} min</span><button onclick="delS(${i})">✕</button></div>`).join('')}
+<h2 style="margin-top:10px">Horas líquidas por matéria (semana)</h2>${Object.entries(ps).map(([s,m])=>`<div>${esc(s)}: <b>${hm(m)}</b></div>`).join('')||'<small>Nada registrado ainda.</small>'}</div>
+<div class="box"><h2>🗓️ Data da prova</h2><input type="date" value="${S.exam}" onchange="S.exam=this.value;save()"> ${dl!=null?`<b>${dl>0?'faltam '+dl+' dias':'chegou o dia'}</b>`:''}</div>`}
+
+function rotina(){const ds=T();return`<div class="box"><h2>🩺 Adicionar consulta</h2><div class="row"><input type="date" id="ad" value="${ds}"><input type="time" id="as" value="14:00"><input type="time" id="ae" value="15:00"><input id="an" placeholder="Ex.: Psiquiatra"><button class="p" onclick="addAp()">Adicionar</button></div>
+${S.appts.filter(a=>a.d>=ds).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)).map(a=>`<div class="k cr"><span>${a.d.split('-').reverse().join('/')} ${a.s}–${a.e} ${esc(a.n)}</span><button onclick="delAp('${a.id}')">✕</button></div>`).join('')}</div>
+<div class="box"><h2>🔁 Tarefas por intervalo de dias</h2>${S.rec.map(r=>`<div class="k ${r.c}"><span>${esc(r.n)}<br><small>a cada ${r.e} dias · última há ${Math.round((new Date(ds)-new Date(r.last))/864e5)} dias</small></span><span class="row"><button onclick="rdone('${r.id}')">Fiz hoje</button><button onclick="rdel('${r.id}')">✕</button></span></div>`).join('')}
+<div class="row" style="margin-top:8px"><input id="rn" placeholder="Nova tarefa"><input id="re" type="number" value="7" min="1" style="width:70px"> dias <select id="rc">${opts()}</select><button class="p" onclick="addRec()">Adicionar</button></div></div>`}
+
+function mais(){const A=a=>a.length?(a.reduce((s,[,v])=>s+v.e,0)/a.length).toFixed(1):'–',E=Object.entries(S.days).filter(([,v])=>v.sl&&v.e);
+return`<div class="box"><h2>☁️ Google Drive</h2><p class="mu">Sincroniza celular e computador. A versão mais recente vence.</p><button class="p" onclick="connect()">${tok?'Reconectar Google Drive':'Conectar Google Drive'}</button></div>
+<div class="box"><h2>💾 Backup</h2><div class="row"><button onclick="exp()">Exportar Backup (.json)</button><button onclick="$('#imp').click()">Importar Backup</button><input id="imp" type="file" accept=".json" hidden onchange="imp(this.files[0])"></div></div>
+<div class="box"><h2>📚 Matérias</h2><div class="row"><input id="sj" placeholder="Nova matéria"><button onclick="addSj()">Adicionar</button></div><small>${S.subj.map(esc).join(' · ')}</small></div>
+<div class="box"><h2>😴 Sono × energia</h2>Energia média com 7h+ de sono: <b>${A(E.filter(([,v])=>v.sl>=7))}</b><br>Com menos de 7h: <b>${A(E.filter(([,v])=>v.sl<7))}</b></div>`}
+
+function render(){$('#v').innerHTML={h:hoje,m:metas,r:rotina,x:mais}[tab]();
+$('#nv').innerHTML=[['h','🏠','Hoje'],['m','🎯','Metas'],['r','🔁','Rotina'],['x','⚙️','Mais']].map(([k,i,n])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')">${i}<br><small>${n}</small></button>`).join('');setSt(stt||'Salvo localmente')}
+
+const start=t=>{const x=day(T());x.wake=$('#wk').value||'08:00';x.train=t;save()},flip=()=>{const x=day(T());x.train=x.train=='manha'?'tarde':'manha';save()},
+hab=k=>{const x=day(T());x.h[k]=!x.h[k];save()},water=n=>{const x=day(T());x.w=Math.max(0,(x.w||0)+n);save()},setx=(k,v)=>{day(T())[k]=v;save()},gym=()=>{const x=day(T());x.g=!x.g;save()};
+function dump(){const i=$('#bdi'),v=i.value.trim();if(!v)return;S.dump.unshift({id:uid(),t:v});i.value='';save()}
+function dto(id,n){const d=S.dump.find(a=>a.id==id);S.tasks.push({id:uid(),t:d.t,c:$('#cat').value,d:dd(n),p:0,po:0});ddel(id)}
+function ddel(id){S.dump=S.dump.filter(a=>a.id!=id);save()}
+const tdone=id=>{S.tasks.find(t=>t.id==id).dn=1;save()},tpost=id=>{const t=S.tasks.find(a=>a.id==id);t.d=dd(1);t.po++;save()};
+function tp(id){const t=S.tasks.find(a=>a.id==id);if(!t.p&&S.tasks.filter(a=>a.p&&!a.dn&&a.d<=T()).length>=3){alert('São só 3 prioridades por dia, para manter o foco. Desmarque uma antes 💙');return}t.p=!t.p;save()}
+function micro(id){const t=S.tasks.find(a=>a.id==id)||S.rec.find(a=>a.id==id);S.tasks.push({id:uid(),t:`5 min: só o primeiro passo físico de "${t.t||t.n}"`,c:t.c,d:T(),p:0,po:0});t.po=0;save()}
+const rdone=id=>{const r=S.rec.find(a=>a.id==id);r.last=T();r.po=0;r.sz=null;save()},rpost=id=>{const r=S.rec.find(a=>a.id==id);r.sz=dd(1);r.po=(r.po||0)+1;save()},rdel=id=>{S.rec=S.rec.filter(a=>a.id!=id);save()};
+function addRec(){const n=$('#rn').value.trim();if(!n)return;S.rec.push({id:uid(),n,e:+$('#re').value||7,c:$('#rc').value,last:T(),po:0});save()}
+function addAp(){const n=$('#an').value.trim()||'Consulta';S.appts.push({id:uid(),d:$('#ad').value,s:$('#as').value,e:$('#ae').value,n});save()}
+const delAp=id=>{S.appts=S.appts.filter(a=>a.id!=id);save()};
+function logS(){const m=+$('#sm').value;if(m>0){day(T()).st.push({s:$('#ss').value,m});save()}}
+const delS=i=>{day(T()).st.splice(i,1);save()};
+function addSj(){const v=$('#sj').value.trim();if(v){S.subj.push(v);save()}}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='rotina-backup-'+T()+'.json';a.click()}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.days||!d.rec)throw 0;S=d;save();alert('Backup importado ✓')}catch{alert('Arquivo inválido.')}};r.readAsText(f)}
+
+/* Google Drive (escopo drive.appdata) */
+function connect(){if(!window.google){alert('Conecte-se à internet para entrar no Google.');return}
+tc=google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:r=>{if(r.access_token){tok=r.access_token;localStorage.setItem('rotina-drive',1);pull()}}});tc.requestAccessToken({prompt:''})}
+function sync(){if(tok)pull();else if(localStorage.getItem('rotina-drive'))connect();else go('x')}
+async function api(u,o={}){const r=await fetch(u,{...o,headers:{Authorization:'Bearer '+tok,...(o.headers||{})}});if(r.status==401){tok=null;throw 401}if(!r.ok)throw r.status;return r}
+async function pull(){if(!tok||!navigator.onLine)return;setSt('Sincronizando…');try{
+fid=fid||(await(await api('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name%3D%27'+FN+'%27&fields=files(id)')).json()).files[0]?.id;
+if(!fid)return push();const d=await(await api('https://www.googleapis.com/drive/v3/files/'+fid+'?alt=media')).json();
+if(d.last>S.last){S=d;localStorage.setItem(K,JSON.stringify(S));render();setSt('Sincronizado com Drive ✓')}else if(d.last<S.last)push();else setSt('Sincronizado com Drive ✓')}catch(e){setSt(e==401?'Toque para reconectar':'Salvo localmente (sync pendente)')}}
+async function push(){if(!tok)return;setSt('Sincronizando…');try{const b='b'+uid(),m=fid?{}:{name:FN,parents:['appDataFolder']};
+const r=await api('https://www.googleapis.com/upload/drive/v3/files'+(fid?'/'+fid:'')+'?uploadType=multipart&fields=id',{method:fid?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},
+body:`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(m)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(S)}\r\n--${b}--`});
+fid=(await r.json()).id;setSt('Sincronizado com Drive ✓')}catch(e){setSt(e==401?'Toque para reconectar':'Salvo localmente (sync pendente)')}}
+addEventListener('online',()=>{setSt(stt);pull()});addEventListener('offline',()=>setSt(stt));
+if(localStorage.getItem('rotina-drive'))stt='Drive: toque para reconectar';
+if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js');
+render();
+</script></body></html>
